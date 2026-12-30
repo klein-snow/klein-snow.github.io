@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FileFlow — Local-first file indexing, deduplication &amp; safe organization for Windows</title>
+<meta name="description" content="FileFlow v1.0.0 is a 7.3 MB, 100% offline Windows workbench for indexing, BLAKE3 deduplication and safe file organization. $5 one-time, lifetime. No subscription, no account, no telemetry.">
+<style>
+  :root{--bg:#fbfbfd;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e8e8ed;--accent:#0066cc;--accent-dark:#0055aa;--radius:18px;--max:1080px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:52px}
+  .logo{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+  .logo span{color:var(--accent)}
+  .nav nav{display:flex;gap:28px;align-items:center;font-size:14px}
+  .nav nav a{color:var(--ink)}
+  .nav .buy-small{background:var(--accent);color:#fff;padding:6px 14px;border-radius:980px}
+  .nav .buy-small:hover{background:var(--accent-dark);text-decoration:none}
+  @media(max-width:640px){.nav nav a:not(.buy-small){display:none}}
+  .hero{text-align:center;padding:96px 0 72px}
+  .hero .eyebrow{font-size:15px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+  .hero h1{font-size:clamp(40px,6.5vw,72px);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:14px auto 20px;max-width:820px}
+  .hero p.lede{font-size:clamp(18px,2.4vw,24px);color:var(--muted);max-width:720px;margin:0 auto 36px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:600;padding:14px 30px;border-radius:980px;transition:background .15s}
+  .btn:hover{background:var(--accent-dark);text-decoration:none}
+  .hero .fineprint{margin-top:18px;font-size:14px;color:var(--muted)}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+  .badge{background:var(--surface);border:1px solid var(--line);border-radius:980px;padding:8px 16px;font-size:14px}
+  section{padding:72px 0}
+  section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;line-height:1.12;text-align:center;margin-bottom:14px}
+  .section-lede{text-align:center;color:var(--muted);font-size:18px;max-width:680px;margin:0 auto 48px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  section.alt .card{background:var(--bg)}
+  .card .icon{font-size:26px;margin-bottom:14px}
+  .card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .card p b{color:var(--ink);font-weight:600}
+  .ai-note{text-align:center;color:var(--muted);font-size:15px;margin:36px auto 0;max-width:700px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-bottom:14px}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+  .price-card{max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:44px 40px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.06)}
+  .price-card .amount{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .price-card .per{color:var(--muted);font-size:16px;margin:8px 0 26px}
+  .price-card ul{list-style:none;text-align:left;margin:0 auto 30px;max-width:360px}
+  .price-card li{padding:7px 0 7px 28px;position:relative;font-size:15.5px}
+  .price-card li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:700}
+  .price-card .btn{width:100%;text-align:center}
+  .price-card .fineprint{margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .note{max-width:760px;margin:0 auto;background:#fff8e6;border:1px solid #f0dfae;border-radius:var(--radius);padding:28px 32px}
+  .note h3{font-size:18px;margin-bottom:10px}
+  .note p{color:#5c532e;font-size:15px;margin-bottom:10px}
+  .note p:last-child{margin-bottom:0}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:20px 4px}
+  .faq summary{font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);font-size:15.5px;margin-top:10px}
+  .story{max-width:720px;margin:0 auto;text-align:center}
+  .story p{color:var(--muted);font-size:17px;margin-bottom:16px}
+  .story p b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--muted)}
+  .footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer nav{display:flex;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--ink)}
+  .copyright{margin-top:24px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">File<span>Flow</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <!-- TODO: Creem checkout link -->
+      <a class="buy-small" href="#">Buy — $5</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero wrap">
+    <div class="eyebrow">FileFlow v1.0.0 for Windows</div>
+    <h1>Your files, indexed.<br>Duplicates, gone. Nothing leaves your PC.</h1>
+    <p class="lede">A local-first workbench for indexing, exact deduplication and safe organization — built with Rust, Tauri&nbsp;v2, SQLite and React. 7.3&nbsp;MB installer, 100% offline.</p>
+    <!-- TODO: Creem checkout link -->
+    <a class="btn" href="#">Buy FileFlow — $5 lifetime</a>
+    <p class="fineprint">One-time payment. No subscription, no account, no telemetry. Windows 10 / 11.</p>
+    <div class="badges">
+      <span class="badge"><b>7.3 MB</b> installer</span>
+      <span class="badge"><b>100% offline</b></span>
+      <span class="badge"><b>BLAKE3</b> exact dedupe</span>
+      <span class="badge"><b>Ed25519</b> offline license</span>
+      <span class="badge"><b>$5</b> once, forever</span>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2>Everything runs on your machine</h2>
+      <p class="section-lede">No cloud indexing, no background phone-home. Your file names, paths and hashes never leave the disk they live on.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">🗂️</div><h3>Multi-folder background indexing</h3>
+          <p>Point FileFlow at several folders and it indexes them incrementally in the background, backed by <b>SQLite in WAL mode</b>. Interrupted scans <b>resume where they left off</b>, and every folder can carry its own exclusion rules.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Virtualized browser, instant preview</h3>
+          <p>Scroll through huge libraries without the UI breaking a sweat. Hit <b>Space</b> for a quick preview, <b>Shift-drag</b> to select across folders, and <b>.git project boundaries</b> are respected so repositories are never torn apart.</p></div>
+        <div class="card"><div class="icon">🧬</div><h3>Exact BLAKE3 deduplication</h3>
+          <p>Three stages — <b>size grouping → partial sampling → full hash</b> — so identical files are proven identical by content, not guessed by name. Every duplicate group always <b>keeps at least one copy</b>. No exceptions.</p></div>
+        <div class="card"><div class="icon">📊</div><h3>Disk analysis &amp; deep clean</h3>
+          <p>See what is actually eating your drive, then clear the junk: <b>empty folders, temp files, zero-byte files and stale installers</b> — reviewed by you before anything is removed.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>A safety engine, not a delete button</h3>
+          <p>Every organization plan is <b>preflight-checked</b> for conflicts before it runs, verified with <b>dual hashes across volumes</b>, and recoverable after a crash. Mistakes roll back; deletions can be restored from the Recycle Bin.</p></div>
+        <div class="card"><div class="icon">🧾</div><h3>History with receipts</h3>
+          <p>Every operation is logged with a <b>per-file BLAKE3 record</b>, so you can audit exactly what moved, what was removed, and undo a batch with confidence instead of hope.</p></div>
+      </div>
+      <p class="ai-note">There is also an optional bring-your-own-key AI helper. It is <b>off by default</b>, makes zero network requests until you enable it, stores your key in the Windows Credential Manager, and shows you a privacy preview of exactly what would be sent. FileFlow is fully usable without it.</p>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="wrap">
+      <h2>Preflight. Execute. Roll back.</h2>
+      <p class="section-lede">File tools earn trust by how they fail. FileFlow is designed so the worst case is “nothing happened” — not “something is missing”.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Preflight</h3>
+          <p>Before a single byte moves, the plan is checked for conflicts, locked files and boundary violations. Problems are surfaced up front, not discovered halfway through.</p></div>
+        <div class="step"><span class="num">2</span><h3>Execute &amp; verify</h3>
+          <p>Moves across volumes are verified with dual BLAKE3 hashes, so a copy is only trusted once its content is proven identical to the source.</p></div>
+        <div class="step"><span class="num">3</span><h3>Roll back</h3>
+          <p>Crash mid-operation? FileFlow recovers on next launch. Changed your mind? Roll the batch back, or restore from the Recycle Bin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <h2>Five dollars. Once.</h2>
+      <p class="section-lede">That is the whole business model. No tiers, no “Pro”, no rent on software that runs entirely on your own computer.</p>
+      <div class="price-card">
+        <div class="amount">$5</div>
+        <div class="per">one-time · lifetime license</div>
+        <ul>
+          <li>Full FileFlow v1.0.0 for Windows 10 / 11</li>
+          <li>Offline Ed25519 license key — activates with no internet</li>
+          <li>No account, no subscription, no telemetry</li>
+          <li>7.3 MB installer, 100% offline operation</li>
+          <li>14-day refund — see <a href="refund.html">refund policy</a></li>
+        </ul>
+        <!-- TODO: Creem checkout link -->
+        <a class="btn" href="#">Buy FileFlow — $5 lifetime</a>
+        <p class="fineprint">Secure checkout via Creem. Your license key is delivered by email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="note">
+        <h3>An honest note about SmartScreen</h3>
+        <p>FileFlow does not yet carry an EV code-signing certificate — those cost more per year than this app has earned. Because of that, Windows SmartScreen may show a “Windows protected your PC” prompt the first time you run the installer.</p>
+        <p>That prompt means “this publisher is not yet widely recognized”, not “this file is malicious”. Still, you should not take my word for it: scan the installer with your antivirus, and compare its SHA-256 hash against the one published with your download before running it. If anything does not match, do not run it — email me instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap story">
+      <h2>Built by one person, in about a week</h2>
+      <p>FileFlow is an independent project. It took roughly <b>one week</b> of building, breaking and re-testing — about <b>$120</b> in tooling and compute along the way — to get the indexing, deduplication and rollback logic to a state I would trust with my own drives.</p>
+      <p>The price is $5 because that is what a focused local utility should cost. If it saves you one afternoon of manual cleanup, it has paid for itself.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Does FileFlow need an internet connection?</summary>
+          <p>No. Indexing, deduplication, cleanup and license activation all work fully offline. The only feature that can touch the network is the optional BYOK AI helper, which is off by default and only connects to the provider you configure, after showing you exactly what would be sent.</p></details>
+        <details><summary>How does licensing work without an account?</summary>
+          <p>You receive an Ed25519-signed license key by email. Paste it into FileFlow and it is verified locally, offline. No account, no activation server, no phone-home — ever.</p></details>
+        <details><summary>Can deduplication delete my last copy of a file?</summary>
+          <p>No. Every duplicate group is required to keep at least one copy; the interface enforces this. Duplicates are proven by full BLAKE3 content hash, not by file name or size alone, and removals go through the same preflight and rollback safety engine as everything else.</p></details>
+        <details><summary>Which Windows versions are supported?</summary>
+          <p>Windows 10 and Windows 11. The installer is 7.3 MB.</p></details>
+        <details><summary>Why does SmartScreen warn me about the installer?</summary>
+          <p>Because FileFlow is not yet signed with an EV code-signing certificate, which costs more per year than the app currently earns. Please verify the installer’s SHA-256 hash against the published value and scan it with your antivirus before running it.</p></details>
+        <details><summary>What if it is not for me?</summary>
+          <p>Email <a href="mailto:hg1287218854@gmail.com">hg1287218854@gmail.com</a> within 14 days of purchase and I will refund you. Details are on the <a href="refund.html">refund policy</a> page.</p></details>
+        <details><summary>How do I get support?</summary>
+          <p>Email <a href="mailto:hg1287218854@gmail.com">hg1287218854@gmail.com</a>. It is one person on the other end, so replies may take a day or two — but they will come from the person who wrote the code.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><span class="logo" style="font-size:16px">File<span>Flow</span></span> — local-first file workbench for Windows.</div>
+      <nav>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="mailto:hg1287218854@gmail.com">Contact</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 FileFlow. Built independently. Windows is a trademark of Microsoft Corporation; FileFlow is not affiliated with Microsoft.</p>
+  </div>
+</footer>
+</body>
+</html>
