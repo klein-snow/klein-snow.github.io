@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230066cc'/%3E%3Cpath d='M20 44V20h24v6H28v6h13v6H28v6z' fill='white'/%3E%3C/svg%3E">
 <title>FileFlow — Local-first file indexing, deduplication &amp; safe organization for Windows</title>
 <meta name="description" content="FileFlow v1.0.0 is a 7.3 MB, 100% offline Windows workbench for indexing, BLAKE3 deduplication and safe file organization. $5 one-time, lifetime. No subscription, no account, no telemetry.">
 <style>
@@ -110,6 +111,7 @@
       <span class="badge"><b>Ed25519</b> offline license</span>
       <span class="badge"><b>$5</b> once, forever</span>
     </div>
+    <img src="browser.jpg" alt="FileFlow virtualized file browser with split quick preview" style="width:100%;max-width:980px;border-radius:18px;margin:56px auto 0;display:block;box-shadow:0 24px 64px rgba(0,0,0,.18)">
   </div>
 
   <section id="features" class="alt">
@@ -131,6 +133,18 @@
           <p>Every operation is logged with a <b>per-file BLAKE3 record</b>, so you can audit exactly what moved, what was removed, and undo a batch with confidence instead of hope.</p></div>
       </div>
       <p class="ai-note">There is also an optional bring-your-own-key AI helper. It is <b>off by default</b>, makes zero network requests until you enable it, stores your key in the Windows Credential Manager, and shows you a privacy preview of exactly what would be sent. FileFlow is fully usable without it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>See it working</h2>
+      <p class="section-lede">Real screens from the app — English and Chinese interface included.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+        <figure style="margin:0"><img src="indexing.jpg" alt="Background incremental indexing with per-folder rules" style="width:100%;border-radius:14px;display:block"><figcaption style="color:var(--muted);font-size:14px;margin-top:10px;text-align:center">Background indexing, per-folder exclude rules, resume anytime</figcaption></figure>
+        <figure style="margin:0"><img src="dedupe.jpg" alt="Three-stage BLAKE3 duplicate analysis" style="width:100%;border-radius:14px;display:block"><figcaption style="color:var(--muted);font-size:14px;margin-top:10px;text-align:center">Three-stage BLAKE3 dedupe — every group keeps at least one copy</figcaption></figure>
+        <figure style="margin:0"><img src="safety.jpg" alt="Preflight conflict blocking before any file moves" style="width:100%;border-radius:14px;display:block"><figcaption style="color:var(--muted);font-size:14px;margin-top:10px;text-align:center">Preflight blocks conflicts before anything moves</figcaption></figure>
+      </div>
     </div>
   </section>
 
